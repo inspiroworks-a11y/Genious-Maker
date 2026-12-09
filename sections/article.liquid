@@ -17,6 +17,8 @@
 
 {{ article.content }}
 
+{% comment %} table start  {% endcomment %}
+
 <h2>Product Specifications</h2>
 
 <table>
@@ -53,6 +55,8 @@
     </tr>
   </tbody>
 </table>
+
+{% comment %} table end  {% endcomment %}
 
 {% if blog.comments_enabled? %}
   <h2>{{ 'blog.article_comments' | t }}</h2>
