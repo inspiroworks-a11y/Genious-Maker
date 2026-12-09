@@ -14,6 +14,7 @@
 
 {% assign date = article.published_at | time_tag: format: 'date' %}
 <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+<p>Just For Test</p>
 
 {{ article.content }}
 
