@@ -19,26 +19,30 @@
 
 {% comment %} table start  {% endcomment %}
 
-{% assign blog_details = article.metafields.custom.blog_details.value %}
+{% assign entries = shop.metaobjects.blog_details.values %}
 
-{% if blog_details != blank %}
-  <table>
-    <thead>
+<table class="blog-details-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in entries %}
       <tr>
-        <th>Detail</th>
-        <th>Information</th>
+        <td>{{ entry.title }}</td>
+        <td>{{ entry.description }}</td>
       </tr>
-    </thead>
-    <tbody>
-      {% for entry in blog_details %}
-        <tr>
-          <td>{{ entry.name.value }}</td>
-          <td>{{ entry.details.value | newline_to_br }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-{% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  .blog-details-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .blog-details-table th, .blog-details-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+  .blog-details-table th { background: #f4f4f4; }
+</style>
 
 {% comment %} table end  {% endcomment %}
 
