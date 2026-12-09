@@ -1,4 +1,4 @@
-{% comment %}
+{% comment %} {% comment %}
   This section is used in the blog template to render the blog page listing all
   articles within a blog.
 
@@ -9,7 +9,7 @@
 
 
 {% comment %} Table start {% endcomment %}
-{% assign entries = shop.metaobjects.blog_comments.values %}
+{% comment %} {% assign entries = shop.metaobjects.blog_comments.values %}
 
 Entries found: {{ entries.size }}
 
@@ -34,7 +34,7 @@ Entries found: {{ entries.size }}
   .blog-details-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
   .blog-details-table th, .blog-details-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
   .blog-details-table th { background: #f4f4f4; }
-</style>
+</style> {% endcomment %}
 {% comment %} Table end {% endcomment %}
 
 {% paginate blog.articles by 5 %}
@@ -62,4 +62,4 @@ Entries found: {{ entries.size }}
   "name": "t:general.blog",
   "settings": []
 }
-{% endschema %}
+{% endschema %} {% endcomment %}
