@@ -161,31 +161,20 @@
       {% endfor %}
     </div>
 
-    {% comment %} ===== Metaobject table start ===== {% endcomment %}
+    {% comment %} ===== Metaobject HTML table start ===== {% endcomment %}
     {% assign entries = shop.metaobjects.blog_comments.values %}
 
     {% comment %} Temporary test line: delete after the table works {% endcomment %}
     <p>Entries found: {{ entries.size }}</p>
 
     {% if entries.size > 0 %}
-      <table class="blog-details-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for entry in entries %}
-            <tr>
-              <td>{{ entry.name }}</td>
-              <td>{{ entry.description }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+      <div class="blog-details-html">
+        {% for entry in entries %}
+          {{ entry.table_html }}
+        {% endfor %}
+      </div>
     {% endif %}
-    {% comment %} ===== Metaobject table end ===== {% endcomment %}
+    {% comment %} ===== Metaobject HTML table end ===== {% endcomment %}
   </div>
 </blog-posts-list>
 
@@ -235,22 +224,27 @@
   }
 
   /**
-   * Metaobject table
+   * Table HTML coming from the metaobject.
+   * Applies to any table pasted into the Table HTML field.
    */
-  .blog-details-table {
-    width: 100%;
-    border-collapse: collapse;
+  .blog-details-html {
     margin: 36px 0;
+    overflow-x: auto;
   }
 
-  .blog-details-table th,
-  .blog-details-table td {
+  .blog-details-html table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .blog-details-html th,
+  .blog-details-html td {
     border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
     padding: 10px;
     text-align: left;
   }
 
-  .blog-details-table th {
+  .blog-details-html th {
     background: rgb(var(--color-foreground-rgb) / 0.05);
   }
 {% endstylesheet %}
