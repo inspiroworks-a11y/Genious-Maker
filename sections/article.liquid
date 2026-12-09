@@ -19,6 +19,27 @@
 
 {% comment %} table start  {% endcomment %}
 
+{% assign blog_details = article.metafields.custom.blog_details.value %}
+
+{% if blog_details != blank %}
+  <table>
+    <thead>
+      <tr>
+        <th>Detail</th>
+        <th>Information</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in blog_details %}
+        <tr>
+          <td>{{ entry.name.value }}</td>
+          <td>{{ entry.details.value | newline_to_br }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
 {% comment %} table end  {% endcomment %}
 
 {% if blog.comments_enabled? %}
