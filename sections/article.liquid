@@ -19,29 +19,42 @@
 
 {% comment %} table start  {% endcomment %}
 
-{% assign entries = shop.metaobjects.blog_details.values %}
+{% assign entries = shop.metaobjects.blog_comments.values %}
 
 <table class="blog-details-table">
   <thead>
     <tr>
-      <th>Title</th>
+      <th>Name</th>
       <th>Description</th>
     </tr>
   </thead>
   <tbody>
     {% for entry in entries %}
       <tr>
-        <td>{{ blog_comments.name }}</td>
-        <td>{{ blog_comments.description }}</td>
+        <td>{{ entry.name.value }}</td>
+        <td>{{ entry.description.value | newline_to_br }}</td>
       </tr>
     {% endfor %}
   </tbody>
 </table>
 
 <style>
-  .blog-details-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-  .blog-details-table th, .blog-details-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
-  .blog-details-table th { background: #f4f4f4; }
+  .blog-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+  }
+
+  .blog-details-table th,
+  .blog-details-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .blog-details-table th {
+    background: #f4f4f4;
+  }
 </style>
 
 {% comment %} table end  {% endcomment %}
