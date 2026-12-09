@@ -15,7 +15,7 @@
 {% assign date = article.published_at | time_tag: format: 'date' %}
 <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
 
-{% comment %} {{ article.content }} {% endcomment %}
+{{ article.content }}
 
 {% if blog.comments_enabled? %}
   <h2>{{ 'blog.article_comments' | t }}</h2>
@@ -61,7 +61,7 @@
 {% endif %}
 
  {% comment %} New added code  {% endcomment %}
-{{ article.content }}
+{% comment %} {{ article.content }} {% endcomment %}
 
 <h2>Product Specifications</h2>
 
