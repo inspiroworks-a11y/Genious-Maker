@@ -18,50 +18,6 @@
 
 {{ article.content }}
 
-{% comment %} table start  {% endcomment %}
-
-{% assign entries = shop.metaobjects.blog_comments.values %}
-
-Entries found: {{ entries.size }}
-
-<table class="blog-details-table">
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for entry in entries %}
-      <tr>
-        <td>{{ entry.name }}</td>
-        <td>{{ entry.description }}</td>
-      </tr>
-    {% endfor %}
-  </tbody>
-</table>
-
-<style>
-  .blog-details-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-  }
-
-  .blog-details-table th,
-  .blog-details-table td {
-    border: 1px solid #ccc;
-    padding: 10px;
-    text-align: left;
-  }
-
-  .blog-details-table th {
-    background: #f4f4f4;
-  }
-</style>
-
-{% comment %} table end  {% endcomment %}
-
 {% if blog.comments_enabled? %}
   <h2>{{ 'blog.article_comments' | t }}</h2>
 
